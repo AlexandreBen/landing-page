@@ -1,0 +1,402 @@
+/* Variáveis para facilitar a manutenção */
+:root {
+    --bg-color: #050505;
+    --text-color: #ffffff;
+    --text-muted: #a1a1aa;
+    --primary: #6366f1;
+    --primary-glow: rgba(99, 102, 241, 0.5);
+    --surface: rgba(255, 255, 255, 0.05);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    overflow-x: hidden;
+}
+
+/* --- Header --- */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 2rem 5%;
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(10px);
+}
+
+.logo { font-size: 1.5rem; font-weight: 700; }
+.logo span { color: var(--primary); }
+
+/* --- Estilo e Animação dos Links do Menu (Header) --- */
+nav {
+    margin-right: 8rem;
+}
+nav a {
+    position: relative;
+    color: var(--text-color);
+    text-decoration: none;
+    /* Aumentámos um pouco o padding para a borda não ficar colada às letras */
+    padding: 8px 14px; 
+    margin-left: 1.5rem;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+/* Criamos duas caixas invisíveis por cima do link */
+nav a::before,
+nav a::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 0;
+    border: 1.5px solid transparent;
+    box-sizing: border-box;
+    border-radius: 6px; /* Borda ligeiramente arredondada */
+    pointer-events: none; /* Garante que não interfere no clique */
+}
+
+/* O ::before começa no canto superior esquerdo */
+nav a::before {
+    top: 0;
+    left: 0;
+}
+
+/* O ::after começa no canto inferior direito */
+nav a::after {
+    bottom: 0;
+    right: 0;
+}
+
+nav a:hover { 
+    color: var(--primary); 
+}
+
+/* Quando passamos o rato, as caixas expandem-se para 100% do tamanho */
+nav a:hover::before,
+nav a:hover::after {
+    width: 100%;
+    height: 100%;
+}
+
+/* 1. O ::before desenha o Topo e depois a Direita */
+nav a:hover::before {
+    border-top-color: var(--primary);
+    border-right-color: var(--primary);
+    /* Transição: 0.15s para a largura, depois mais 0.15s para a altura */
+    transition: width 0.15s ease-out, height 0.15s ease-out 0.15s;
+}
+
+/* 2. O ::after desenha a Base e depois a Esquerda (com atraso para esperar pelo ::before) */
+nav a:hover::after {
+    border-bottom-color: var(--primary);
+    border-left-color: var(--primary);
+    /* Espera 0.3s (o tempo do ::before) para começar a animar a base e depois a esquerda */
+    transition: border-color 0s ease-out 0.3s, width 0.15s ease-out 0.3s, height 0.15s ease-out 0.45s;
+}
+
+/* Animação reversa ao tirar o rato do link (desaparece de forma suave) */
+nav a:not(:hover)::before {
+    transition: height 0.15s ease-out 0.15s, width 0.15s ease-out 0.3s;
+}
+nav a:not(:hover)::after {
+    transition: height 0.15s ease-out 0s, width 0.15s ease-out 0.15s, border-color 0s ease-out 0.3s;
+}
+
+/* --- Hero Section com Imagem de Fundo --- */
+.hero {
+    position: relative; /* Necessário para posicionar o vídeo */
+    overflow: hidden;   /* Esconde partes do vídeo que ultrapassem a secção */
+    min-height: 80vh;   /* Ajuste conforme a altura que deseja para o seu hero */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.hero-video-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Faz o vídeo preencher a área sem distorcer */
+    z-index: 0;        /* Mantém o vídeo atrás de tudo */
+    opacity: 0.4;
+}
+
+.hero .video-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.4); /* Escurece um pouco o vídeo para melhorar a legibilidade do texto */
+    z-index: 1;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;        /* Garante que o texto fica sobre o vídeo e o overlay */
+    text-align: center;
+    color: white;      /* Mudei para branco para contrastar melhor com o vídeo */
+}
+
+/* Botões Primários */
+.btn-primary {
+    background-color: var(--primary);
+    color: white;
+    padding: 1rem 2rem;
+    text-decoration: none;
+    border-radius: 50px;
+    font-weight: 500;
+    box-shadow: 0 0 20px var(--primary-glow);
+    transition: all 0.3s ease, box-shadow 0.6s ease;
+    display: inline-block;
+    border: none;
+    cursor: pointer;
+}
+
+.btn-primary:hover {
+    box-shadow: 0 0 30px var(--primary-glow), inset 0 0 15px rgba(255,255,255,0.2);
+    transform: translateY(-3px) scale(1.02);
+}
+
+/* --- Features Section --- */
+.features { padding: 8rem 10%; text-align: center; position: relative; transform: translateZ(0); }
+.features h2 { font-size: 2.5rem; margin-bottom: 4rem; }
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+}
+
+.card {
+    background: var(--surface);
+    padding: 3rem 2rem;
+    border-radius: 20px;
+    border: 1px solid rgba(255,255,255,0.05);
+    transition: transform 0.3s ease, border-color 0.3s ease;
+    text-align: left;
+}
+
+.card:hover {
+    transform: translateY(-10px);
+    border-color: var(--primary);
+}
+
+.card h3 { margin-bottom: 1rem; font-size: 1.3rem; }
+.card p { color: var(--text-muted); line-height: 1.5; }
+
+/* --- Preview / Dashboard --- */
+.preview-container {
+    max-width: 1000px;
+    margin: 0 auto;
+    border-radius: 12px;
+    padding: 10px;
+    background: linear-gradient(135deg, rgba(255,255,255,0.1), rgba(255,255,255,0));
+    border: 1px solid var(--surface);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+}
+
+.dashboard-img {
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+    display: block;
+    filter: brightness(0.8) contrast(1.2); 
+    transition: filter 0.3s ease;
+    cursor: zoom-in;
+}
+
+.dashboard-img:hover { filter: brightness(1) contrast(1.2); }
+
+/* --- Preços (Pricing) --- */
+.pricing { padding: 6rem 10%; text-align: center; position: relative; }
+.pricing h2 { font-size: 2.5rem; margin-bottom: 2rem; }
+
+.toggle-container {
+    display: flex; justify-content: center; align-items: center;
+    gap: 15px; margin-bottom: 4rem; font-weight: 500;
+}
+
+.discount {
+    background-color: rgba(99, 102, 241, 0.2);
+    color: var(--primary);
+    padding: 2px 8px; border-radius: 20px;
+    font-size: 0.8rem; margin-left: 5px;
+}
+
+.switch { position: relative; display: inline-block; width: 50px; height: 26px; }
+.switch input { opacity: 0; width: 0; height: 0; }
+.slider {
+    position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0;
+    background-color: var(--surface); transition: .4s;
+    border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 34px;
+}
+.slider:before {
+    position: absolute; content: ""; height: 18px; width: 18px;
+    left: 3px; bottom: 3px; background-color: white; transition: .4s; border-radius: 50%;
+}
+input:checked + .slider { background-color: var(--primary); }
+input:checked + .slider:before { transform: translateX(24px); }
+
+.pricing-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2.5rem; align-items: center; max-width: 1100px; margin: 0 auto;
+}
+
+.price-card {
+    background: var(--surface);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 24px; padding: 3rem 2rem;
+    text-align: left; position: relative;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.badge {
+    position: absolute; top: -15px; left: 50%; transform: translateX(-50%);
+    background: var(--primary); color: white; padding: 4px 16px;
+    border-radius: 50px; font-size: 0.8rem; font-weight: 700;
+}
+
+.price-card h3 { font-size: 1.5rem; margin-bottom: 0.5rem; }
+.plan-desc { color: var(--text-muted); font-size: 0.9rem; margin-bottom: 2rem; min-height: 40px; }
+.price { margin-bottom: 2rem; display: flex; align-items: baseline; }
+.currency { font-size: 1.5rem; font-weight: 500; }
+.amount { font-size: 3.5rem; font-weight: 700; transition: all 0.3s ease; }
+.period { color: var(--text-muted); margin-left: 5px; }
+
+.features-list { list-style: none; margin-bottom: 2.5rem; }
+.features-list li { margin-bottom: 1rem; display: flex; align-items: center; gap: 10px; font-size: 0.95rem; }
+.features-list li span { color: var(--primary); font-weight: bold; }
+.features-list li.disabled, .features-list li.disabled span { color: rgba(255, 255, 255, 0.3); }
+
+.btn-outline-pricing {
+    display: block; text-align: center;
+    border: 1px solid rgba(255, 255, 255, 0.2); color: white;
+    padding: 1rem; text-decoration: none; border-radius: 50px;
+    font-weight: 500; transition: all 0.3s ease;
+}
+
+.btn-outline-pricing:hover { background: white; color: var(--bg-color); }
+
+/* Interação de Seleção nos Planos de Preço */
+.price-card.selecionado {
+    border: 2px solid #3b82f6 !important;
+    background: rgba(59, 130, 246, 0.08) !important;
+    box-shadow: 0 15px 35px rgba(59, 130, 246, 0.4) !important;
+    transform: translateY(-5px);
+}
+.price-card.selecionado .btn-outline-pricing {
+    background-color: #3b82f6; border-color: #3b82f6; color: white;
+}
+
+/* --- Depoimentos --- */
+.testimonials { padding: 4rem 10% 8rem 10%; text-align: center; transform: translateZ(0); }
+.testimonials h2 { font-size: 2.5rem; margin-bottom: 4rem; }
+.user-info { display: flex; align-items: center; gap: 15px; margin-bottom: 1.5rem; }
+.avatar { width: 60px; height: 60px; border-radius: 50%; object-fit: cover; border: 2px solid var(--primary); }
+.user-info h4 { font-size: 1.1rem; color: var(--text-color); }
+.role { font-size: 0.85rem; color: var(--primary); margin-top: 2px; }
+.quote { font-style: italic; color: var(--text-muted); }
+
+/* --- Footer --- */
+footer { background-color: #020202; border-top: 1px solid var(--surface); padding: 4rem 10% 2rem 10%; }
+.footer-content { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 3rem; margin-bottom: 3rem; }
+.footer-brand p { color: var(--text-muted); margin-top: 1rem; font-size: 0.9rem; line-height: 1.5; }
+.footer-links h4, .footer-social h4 { margin-bottom: 1.5rem; font-size: 1.1rem; }
+.footer-links p { color: var(--text-muted); margin-bottom: 0.8rem; font-size: 0.95rem; }
+.social-icons { display: flex; gap: 1.5rem; }
+.social-icons a { color: var(--text-muted); transition: color 0.3s ease, transform 0.3s ease; }
+.social-icons a:hover { color: var(--primary); transform: translateY(-3px); }
+.footer-bottom { text-align: center; padding-top: 2rem; border-top: 1px solid var(--surface); color: var(--text-muted); font-size: 0.85rem; }
+
+/* --- Botão Voltar ao Início --- */
+#btn-top {
+    position: fixed; bottom: 30px; right: 30px;
+    display: flex; align-items: center; gap: 10px;
+    padding: 1rem 1.5rem; z-index: 99;
+    background-color: var(--bg-color); border: 1px solid var(--surface);
+    opacity: 0; visibility: hidden; transition: all 0.4s ease;
+}
+#btn-top.visible { opacity: 1; visibility: visible; transform: translateY(0); }
+#btn-top:not(.visible) { transform: translateY(20px); }
+
+/* --- Animações Globais e Scroll Reveal --- */
+.fade-in { opacity: 0; transform: translateY(40px); transition: opacity 0.8s ease-out, transform 0.8s ease-out; }
+.fade-in.visible { opacity: 1; transform: translateY(0); }
+.delay { transition-delay: 0.2s; }
+.delay-2 { transition-delay: 0.4s; }
+
+/* Paralaxe via profundidade */
+.features::before {
+    content: ''; position: absolute; width: 400px; height: 400px;
+    background: radial-gradient(rgba(100, 255, 218, 0.2) 0%, rgba(255,255,255,0) 70%);
+    border-radius: 50%; filter: blur(100px); opacity: 0.2; z-index: -1;
+    top: 50%; right: 5%; animation: float-parallax 15s ease-in-out infinite;
+}
+@keyframes float-parallax {
+    0%, 100% { transform: translateY(0) translateX(0); }
+    50% { transform: translateY(-30px) translateX(20px); }
+}
+
+/* --- Lightbox --- */
+.lightbox {
+    position: fixed; z-index: 9999; top: 0; left: 0; width: 100%; height: 100%;
+    background-color: rgba(0, 0, 0, 0.9);
+    display: flex; justify-content: center; align-items: center;
+    opacity: 0; pointer-events: none; transition: opacity 0.3s ease;
+}
+.lightbox.ativo { opacity: 1; pointer-events: auto; }
+.lightbox img {
+    max-width: 90%; max-height: 90vh; border-radius: 8px;
+    box-shadow: 0 0 40px rgba(0, 0, 0, 0.8);
+    transform: scale(0.9); transition: transform 0.3s ease;
+}
+.lightbox.ativo img { transform: scale(1); }
+.fechar-lightbox { position: absolute; top: 20px; right: 40px; color: white; font-size: 3rem; cursor: pointer; transition: color 0.3s ease; }
+.fechar-lightbox:hover { color: var(--primary); }
+
+/* --- Modal de Conversão --- */
+.modal-overlay {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background-color: rgba(0, 0, 0, 0.75); backdrop-filter: blur(8px);
+    display: flex; justify-content: center; align-items: center;
+    z-index: 10000; opacity: 0; visibility: hidden; transition: all 0.3s ease;
+}
+.modal-overlay.ativo { opacity: 1; visibility: visible; }
+.modal-content {
+    background-color: var(--bg-color); border: 1px solid var(--surface);
+    padding: 3rem 2rem; border-radius: 20px; width: 90%; max-width: 420px;
+    position: relative; text-align: center; box-shadow: 0 25px 50px rgba(0,0,0,0.8);
+    transform: translateY(30px) scale(0.95);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+.modal-overlay.ativo .modal-content { transform: translateY(0) scale(1); }
+.fechar-modal { position: absolute; top: 15px; right: 20px; font-size: 2rem; cursor: pointer; color: var(--text-muted); transition: color 0.3s ease; line-height: 1; }
+.fechar-modal:hover { color: white; }
+.modal-content h3 { font-size: 1.5rem; margin-bottom: 0.8rem; }
+.modal-content p { color: var(--text-muted); font-size: 0.95rem; line-height: 1.5; margin-bottom: 1.5rem; }
+.modal-content input {
+    width: 100%; padding: 1rem 1.2rem; border-radius: 50px; border: 1px solid var(--surface);
+    background: rgba(255, 255, 255, 0.03); color: white; font-family: inherit; font-size: 1rem;
+    outline: none; transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+.modal-content input:focus { border-color: var(--primary); box-shadow: 0 0 15px rgba(99, 102, 241, 0.3); }
+
+.footer-social { display: flex; justify-content: center; gap: 15px; margin-bottom: 40px; }
+        .footer-social a { color: var(--primary-color); font-size: 1.5rem; padding: 12px; border: 1px solid var(--primary-color); border-radius: 50%; transition: 0.3s; display: inline-flex; justify-content: center; align-items: center; width: 50px; height: 50px; }
+        .footer-social a:hover { background: var(--primary-color); color: #fff; transform: translateY(-3px); }
+
+.copyright { color: var(--text-muted); font-size: 0.9rem; border-top: 1px solid var(--primary-dark); padding-top: 30px; }

@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Landing-Page</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <header>
+        <div class="logo">Landing-Page<span>.</span></div>
+        <nav>
+            <a href="#recursos">Recursos</a>
+            <a href="#precos">Preços</a>
+            <a href="#" class="btn-outline">Entrar</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+    <video autoplay loop muted playsinline class="hero-video-bg">
+        <source src="video_capa.mp4" type="video/mp4">
+        O seu navegador não suporta vídeos de fundo.
+    </video>
+    
+    <div class="video-overlay"></div>
+
+    <div class="hero-content fade-in">
+        <h1>Simplifique o seu fluxo de trabalho.</h1>
+        <p>A plataforma definitiva para equipas modernas que procuram eficiência sem abrir mão da estética. Menos cliques, mais resultados.</p>
+        <div class="cta-group">
+            <a href="#precos" class="btn-primary">Planos</a>
+        </div>
+    </div>
+</section>
+
+        <section id="recursos" class="features">
+            <h2 class="fade-in">Tudo o que precisa. Nada do que não precisa.</h2>
+            <div class="grid">
+                <div class="card fade-in">
+                    <h3>Design Intuitivo</h3>
+                    <p>Uma interface limpa que a sua equipa vai aprender a usar em minutos, não em dias.</p>
+                </div>
+                <div class="card fade-in delay">
+                    <h3>Automação Inteligente</h3>
+                    <p>Deixe o trabalho repetitivo para os nossos algoritmos de IA de ponta.</p>
+                </div>
+                <div class="card fade-in delay-2">
+                    <h3>Dados em Tempo Real</h3>
+                    <p>Métricas precisas e sincronizadas na nuvem para tomadas de decisão ágeis.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="precos" class="pricing">
+            <h2 class="fade-in">Planos flexíveis para qualquer tamanho de equipa</h2>
+            
+            <div class="toggle-container fade-in delay">
+                <span>Mensal</span>
+                <label class="switch">
+                    <input type="checkbox" id="billing-toggle">
+                    <span class="slider round"></span>
+                </label>
+                <span>Anual <span class="discount">-20%</span></span>
+            </div>
+
+            <div class="pricing-grid">
+                <div class="price-card fade-in">
+                    <h3>Starter</h3>
+                    <p class="plan-desc">Ideal para profissionais independentes.</p>
+                    <div class="price">
+                        <span class="currency">€</span>
+                        <span class="amount" data-monthly="19" data-annual="15">19</span>
+                        <span class="period">/mês</span>
+                    </div>
+                    <ul class="features-list">
+                        <li><span>&check;</span> 1 Utilizador</li>
+                        <li><span>&check;</span> Até 5 projetos ativos</li>
+                        <li><span>&check;</span> 10GB de armazenamento</li>
+                        <li class="disabled"><span>&times;</span> Suporte 24/7 dedicado</li>
+                    </ul>
+                    <a href="#" class="btn-outline-pricing">Começar Já</a>
+                </div>
+
+                <div class="price-card popular selecionado fade-in delay">
+                    <div class="badge">Mais Popular</div>
+                    <h3>Pro</h3>
+                    <p class="plan-desc">O plano perfeito para equipas em crescimento.</p>
+                    <div class="price">
+                        <span class="currency">€</span>
+                        <span class="amount" data-monthly="49" data-annual="39">49</span>
+                        <span class="period">/mês</span>
+                    </div>
+                    <ul class="features-list">
+                        <li><span>&check;</span> Até 10 utilizadores</li>
+                        <li><span>&check;</span> Projetos ilimitados</li>
+                        <li><span>&check;</span> 100GB de armazenamento</li>
+                        <li><span>&check;</span> Suporte prioritário</li>
+                    </ul>
+                    <a href="#" class="btn-primary">Experimentar Grátis</a>
+                </div>
+
+                <div class="price-card fade-in delay-2">
+                    <h3>Enterprise</h3>
+                    <p class="plan-desc">Para grandes empresas que exigem o máximo.</p>
+                    <div class="price">
+                        <span class="currency">€</span>
+                        <span class="amount" data-monthly="99" data-annual="79">99</span>
+                        <span class="period">/mês</span>
+                    </div>
+                    <ul class="features-list">
+                        <li><span>&check;</span> Utilizadores ilimitados</li>
+                        <li><span>&check;</span> Projetos ilimitados</li>
+                        <li><span>&check;</span> Armazenamento dedicado</li>
+                        <li><span>&check;</span> SLA e Suporte 24/7</li>
+                    </ul>
+                    <a href="#" class="btn-outline-pricing">Contactar Vendas</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="testimonials">
+            <h2 class="fade-in">O que dizem os nossos clientes</h2>
+            <div class="grid">
+                <div class="card fade-in">
+                    <div class="user-info">
+                        <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=150&q=80" alt="Foto da Sarah" class="avatar">
+                        <div>
+                            <h4>Sarah Jenkins</h4>
+                            <p class="role">Diretora de Operações, TechFlow</p>
+                        </div>
+                    </div>
+                    <p class="quote">"Desde que migramos para a Nexus, a nossa equipa reduziu o tempo de onboarding pela metade. A interface limpa faz toda a diferença."</p>
+                </div>
+
+                <div class="card fade-in delay">
+                    <div class="user-info">
+                        <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=150&q=80" alt="Foto do Marcos" class="avatar">
+                        <div>
+                            <h4>Marcos Silva</h4>
+                            <p class="role">Fundador, StartupX</p>
+                        </div>
+                    </div>
+                    <p class="quote">"O nível de detalhe nas métricas em tempo real é absurdo. E o melhor: o sistema nunca trava, mesmo com alto volume de dados."</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+   
+
+    <div id="lightbox" class="lightbox">
+        <span class="fechar-lightbox">&times;</span>
+        <img id="lightbox-img" src="" alt="Imagem em tela cheia">
+    </div>
+
+    <div id="modal-conversao" class="modal-overlay">
+        <div class="modal-content">
+            <span class="fechar-modal">&times;</span>
+            <h3>Ótima escolha! 🚀</h3>
+            <p>Insira o seu e-mail corporativo abaixo para iniciarmos o seu teste de 14 dias gratuitos. Sem necessidade de cartão de crédito.</p>
+            
+            <form id="form-conversao">
+                <input type="email" placeholder="O seu melhor e-mail" required>
+                <button type="submit" class="btn-primary" style="width: 100%; margin-top: 1rem; border: none; cursor: pointer;">Criar a Minha Conta</button>
+            </form>
+
+            <div id="mensagem-sucesso" style="display: none; padding-top: 1rem;">
+                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-bottom: 10px;"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+                <h4 style="color: #10b981; margin-bottom: 5px;">Tudo certo!</h4>
+                <p style="margin-bottom: 0;">Verifique a sua caixa de entrada para o próximo passo.</p>
+            </div>
+        </div>
+    </div>
+
+     <footer>
+        <div class="footer-content">
+            <div class="footer-brand">
+                <div class="logo">Landing-Page<span>.</span></div>
+                <p>Construindo o futuro das ferramentas de gestão corporativa.</p>
+            </div>
+            
+            <div class="footer-links">
+                <h4>Contacto</h4>
+                <p>alexandre.benjaming@gmail.com</p>
+                <p>(11) 93279-6513</p>
+            </div>
+
+            <div class="footer-social">
+                <h4>Redes Sociais</h4>
+                <div class="social-icons">
+                    <a href="https://www.linkedin.com/in/alexandrebenjamin" target="_blank" aria-label="LinkedIn">
+                        
+                    </a>
+
+                    <a href="https://www.linkedin.com/in/alexandrebenjamin" target="_blank" aria-label="LinkedIn">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
+                    </a>
+                    
+                    <a href="https://www.instagram.com/?flo=true" target="_blank" aria-label="Instagram">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <button id="btn-top" class="btn-primary" aria-label="Voltar ao Início">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"></polyline></svg>
+            Voltar ao Início
+        </button>
+
+        <div class="footer-bottom">
+            <p>&copy; Alexandre Benjamin. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
